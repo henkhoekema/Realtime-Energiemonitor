@@ -1,0 +1,114 @@
+type: custom:mushroom-template-card
+entity: sensor.p1_meter_5c2faf065e82_active_power
+primary: |-
+  {% set vermogen = states(entity) | float(0) %}
+  {% if not has_value(entity) %}
+    Sensor niet beschikbaar
+  {% elif vermogen < -25 %}
+    Energie Export (leveren aan het net)
+  {% elif vermogen > 25 %}
+    Energie Import (afname van net)
+  {% else %}
+    Energie Neutraal
+  {% endif %}
+secondary: |-
+  {% if has_value(entity) %}
+    {% if states(entity) | float(0) < -25 %}
+      {{ states(entity) | float(0) | abs | round(0) }} Watt
+    {% else %}
+      {{ states(entity) | float(0) | round(0) }} Watt
+    {% endif %}
+  {% else %}
+    Geen meetgegevens beschikbaar
+  {% endif %}
+icon: |-
+  {% set vermogen = states(entity) | float(0) %}
+  {% if not has_value(entity) %}
+    mdi:alert-circle
+  {% elif vermogen > 25 %}
+    mdi:transmission-tower-import
+  {% elif vermogen < -25 %}
+    mdi:transmission-tower-export
+  {% else %}
+    mdi:flash
+  {% endif %}
+color: |-
+  {% set vermogen = states(entity) | float(0) %}
+  {% if not has_value(entity) %}
+    grey
+  {% elif vermogen > 25 %}
+    red
+  {% elif vermogen < -25 %}
+    green
+  {% else %}
+    grey
+  {% endif %}
+badge_color: |-
+  {% set vermogen = states(entity) | float(0) %}
+  {% if not has_value(entity) %}
+    grey
+  {% elif vermogen > 25 %}
+    red
+  {% elif vermogen < -25 %}
+    green
+  {% else %}
+    grey
+  {% endif %}
+badge_icon: |-
+  {% set vermogen = states(entity) | float(0) %}
+  {% if not has_value(entity) %}
+    mdi:alert-circle
+  {% elif vermogen > 25 %}
+    mdi:transmission-tower-import
+  {% elif vermogen < -25 %}
+    mdi:transmission-tower-export
+  {% else %}
+    mdi:check-circle
+  {% endif %}
+tap_action:
+  action: more-info
+hold_action:
+  action: none
+double_tap_action:
+  action: none
+layout: vertical
+fill_container: false
+multiline_secondary: false
+card_mod:
+  style: |
+    ha-tile-icon {
+      border-radius: 50%;
+      {% if has_value(config.entity) and states(config.entity) | float(0) > 25 %}
+        animation: ping-red 1s infinite;
+      {% elif has_value(config.entity) and states(config.entity) | float(0) < -25 %}
+        animation: ping-green 1s infinite;
+      {% endif %}
+    }
+
+    @keyframes ping-red {
+      0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7); }
+      70% { box-shadow: 0 0 0 12px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    @keyframes ping-green {
+      0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+      70% { box-shadow: 0 0 0 12px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    ha-card {
+      {% if not has_value(config.entity) %}
+        --card-primary-color: grey;
+        --card-secondary-color: grey;
+      {% elif states(config.entity) | float(0) > 25 %}
+        --card-primary-color: red;
+        --card-secondary-color: red;
+      {% elif states(config.entity) | float(0) < -25 %}
+        --card-primary-color: green;
+        --card-secondary-color: green;
+      {% else %}
+        --card-primary-color: grey;
+        --card-secondary-color: grey;
+      {% endif %}
+    }
