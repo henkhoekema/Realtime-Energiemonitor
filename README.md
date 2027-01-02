@@ -119,13 +119,19 @@ De kaart hanteert een instelbare grens in de template van -25 W en +25 W. Deze w
 
 De kaart toont het netto vermogen dat via de P1-meter wordt gemeten. Er wordt geen afzonderlijk onderscheid gemaakt tussen de energieproductie van zonnepanelen, het verbruik van huishoudelijke apparaten of de eventuele bijdrage van een thuisaccu.
 
-## Licentie
+---
+
+Licentie
 
 Dit project is beschikbaar onder de Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
 
-Je mag dit project gratis gebruiken, kopiëren, aanpassen en delen, mits je Henk Hoekema als oorspronkelijke maker vermeldt.
+Je mag dit project gratis gebruiken, kopiëren, aanpassen en delen, mits de oorspronkelijke maker wordt vermeld.
 
 Commercieel gebruik is niet toegestaan zonder voorafgaande schriftelijke toestemming.
 
-Licentievoorwaarden:  
+Licentievoorwaarden:
 https://creativecommons.org/licenses/by-nc/4.0/
+
+
+
+
